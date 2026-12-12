@@ -1,0 +1,24 @@
+:root{--ink:#0d0a1a;--stone:#231c3d;--mana:#8f6bff;--ice:#5ad1ff;--torch:#ffb347}
+*{box-sizing:border-box;margin:0;padding:0}[hidden]{display:none!important}
+body{overflow:hidden;background:var(--ink);color:#efeaff;font:15px/1.45 "Trebuchet MS",system-ui,sans-serif;user-select:none}
+#gl{position:fixed;inset:0;touch-action:none}
+button,select,input{font:inherit;color:inherit;background:var(--stone);border:1px solid var(--mana);border-radius:4px 14px;padding:7px 14px;cursor:pointer}
+button:hover,button:focus-visible{background:var(--mana)}button:active{transform:scale(.95)}
+#load{position:fixed;inset:0;z-index:9;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center;background:radial-gradient(#3a2a70,var(--ink) 70%)}
+#load b{font-size:90px;animation:spin 3s linear infinite}@keyframes spin{to{transform:rotate(-360deg)}}
+h1{font:700 clamp(30px,6vw,60px)/1.1 Georgia,serif;color:var(--torch)}h1 small{display:block;font-size:.4em;letter-spacing:.25em;color:var(--ice)}
+.bar{width:min(400px,80%);height:8px;background:#0007}.bar i{display:block;height:100%;width:0;background:var(--torch)}
+#ui{position:fixed;inset:0;overflow:auto;padding:4vh 4vw;background:linear-gradient(90deg,#0d0a1af2,#0d0a1a88 65%,#0d0a1a22)}
+.panel{max-width:680px}.panel h2{font-family:Georgia,serif;color:var(--torch);margin:10px 0}
+.menu{display:flex;flex-direction:column;gap:6px;max-width:270px;margin-top:14px}.menu button{text-align:left}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:8px;margin:10px 0}
+.card{background:#231c3dee;border-top:2px solid var(--mana);padding:9px}.card button{margin:5px 3px 0 0;padding:3px 9px}
+label{display:block;margin:8px 0}#big{width:min(100%,70vh);image-rendering:pixelated}
+#hud{position:fixed;inset:0;pointer-events:none}#hud button,#joy{pointer-events:auto}
+#stats{position:absolute;top:8px;left:8px;width:210px;background:#0d0a1acc;padding:7px}#stats i{display:block;height:8px;background:#000;margin:3px 0}#stats i b{display:block;height:100%}
+#goal{position:absolute;top:8px;left:230px;right:180px;text-align:center;text-shadow:0 1px 3px #000}
+#mini{position:absolute;top:8px;right:8px;border:2px solid var(--mana);background:#000a}
+#boss{position:absolute;top:90px;width:100%;text-align:center;color:#ff6b6b;font-size:20px}
+#bar{position:absolute;bottom:8px;width:100%;display:flex;flex-wrap:wrap;gap:4px;justify-content:center}
+#toast{position:fixed;top:25%;width:100%;text-align:center;z-index:8;pointer-events:none;color:var(--torch);font-size:19px;text-shadow:0 2px 4px #000}
+#joy{display:none}#hud.hurt{box-shadow:inset 0 0 90px #f00}

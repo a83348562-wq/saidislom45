@@ -1,0 +1,6 @@
+@media (max-width:800px),(pointer:coarse){
+#joy{display:block;position:absolute;left:12px;bottom:150px;width:115px;height:115px;border-radius:50%;background:#fff3;touch-action:none}
+#joy i{position:absolute;left:36px;top:36px;width:43px;height:43px;border-radius:50%;background:var(--mana)}
+#mini{width:100px;height:100px}#stats{width:150px;font-size:11px}#goal{top:115px;left:8px;right:8px;font-size:12px}
+#bar button{padding:9px 8px;font-size:12px;min-width:74px}#boss{top:170px}}
+@media (prefers-reduced-motion:reduce){#load b{animation:none}}

@@ -1,0 +1,4 @@
+const Sound={c:null,vol:.6,mus:.3,next:0,init(){if(this.c)return this.c.resume();const C=window.AudioContext||window.webkitAudioContext;if(C)this.c=new C()},
+tone(f,d=.1,type='sine',v=.2,to=f){if(!this.c||v*this.vol<=0)return;const c=this.c,o=c.createOscillator(),g=c.createGain(),t=c.currentTime;o.type=type;o.frequency.setValueAtTime(f,t);o.frequency.exponentialRampToValueAtTime(to,t+d);g.gain.setValueAtTime(v*this.vol,t);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g).connect(c.destination);o.start();o.stop(t+d)},
+good(){[523,659,880].forEach((f,i)=>setTimeout(()=>this.tone(f,.2,'triangle'),i*100))},
+music(t){if(!this.c||t<this.next||!this.mus||!this.vol)return;this.next=t+1.6;const n=[110,131,98,117][(t/1.6|0)%4];this.tone(n,2,'sine',.15*this.mus/this.vol);this.tone(n*1.5,1.8,'sine',.07*this.mus/this.vol)}};
